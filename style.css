@@ -41,7 +41,7 @@ section{padding-block:clamp(72px,10vw,160px)}
   -webkit-mask:var(--side),var(--fall);-webkit-mask-composite:source-in;mask:var(--side),var(--fall);mask-composite:intersect}
 .film video{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .7s}
 .film.away video{opacity:0}
-#pause{position:absolute;right:var(--pad);bottom:20px;min-height:44px;padding:8px 14px;border:0;border-radius:0;background:#000b;color:#fff;font:500 1rem/1.3 var(--text);cursor:pointer}
+#pause{position:absolute;left:var(--pad);bottom:20px;min-height:44px;padding:8px 14px;border:0;border-radius:0;background:#000b;color:#fff;font:500 1rem/1.3 var(--text);cursor:pointer}
 #pause:hover{background:#000;text-decoration:underline;text-underline-offset:4px}
 
 /* Facts */
@@ -159,7 +159,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   .links a:not(:last-child){display:none}
   .hero{--clear:0px;min-height:0;padding-bottom:0}.pitch{padding-top:28px}
   .film{position:relative;height:auto;width:136vw;margin-top:-10vw}
-  #pause{right:50%;translate:50% 0;bottom:6px}
+  #pause{left:50%;translate:-50% 0;bottom:6px}
   .work{left:50%}
   .split,.bench,#checker,.price .wrap,.faq,.mosaic,.crease,.pairs{grid-template-columns:minmax(0,1fr)}
   .hail canvas{flex:none;height:auto;min-height:0;aspect-ratio:1}

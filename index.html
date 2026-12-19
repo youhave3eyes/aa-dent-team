@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A&amp;A Dent Team</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="claude:search" content="Website for A&amp;A Dent Team, a paintless dent removal business, with before-and-after photos of real repairs. Opens with a video of a red pickup truck dented in a storm and then repaired, fading into a white page. Visitors push a dent out of a rendered car panel, see how the repair works, check whether their dent suits it, and prepare a quote request. Glossy car paint with reflected light lines, in five paint colors. Also called PDR, hail repair or door ding repair landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Paintless dent removal for doors, fenders, hoods and roofs. The metal is worked back into shape and the original paint stays on.">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero" id="top">
+  <nav aria-label="Main">
+    <a class="brand" href="#top"><img src="logo.svg" alt="A&amp;A Dent Team" width="1296" height="534"></a>
+    <div class="links"><a href="#work">Our work</a><a href="#method">Method</a><a href="#check">Check a dent</a><a href="#price">Pricing</a><a href="#quote">Get a quote</a></div>
+  </nav>
+  <div class="pitch">
+    <h1>Dents removed. Original paint kept.</h1>
+    <p>Paintless dent removal for doors, fenders, hoods and roofs. We work the metal back into shape from behind.</p>
+    <a class="btn" href="#quote">Get a quote</a>
+  </div>
+  <div class="film" id="film">
+    <video id="clip" src="dent_removal.mp4" poster="dent_removal_poster.jpg" muted autoplay playsinline preload="auto" width="1280" height="720" aria-label="A red pickup truck is dented by hail and a shopping cart in a storm, then repaired as the sky clears"></video>
+  </div>
+  <button id="pause" type="button">Pause video</button>
+</header>
+
+<main id="main">
+<ul class="facts" aria-label="Why choose us">
+  <li>Over 10 years in dent repair</li>
+  <li>Free estimates</li>
+  <li>We work with all insurance</li>
+</ul>
+
+<section class="wrap real" id="work" aria-labelledby="h-work">
+  <h2 id="h-work">Before and after, from our shop</h2>
+  <div class="pairs">
+    <figure class="lead">
+      <div class="duo">
+        <div><img src="photos/hood-before.jpg" alt="Gray hood with a dent that twists the reflected light stripes" width="1200" height="1500" loading="lazy"><span>Before</span></div>
+        <div><img src="photos/hood-after.jpg" alt="The same hood with even light stripes" width="1200" height="1500" loading="lazy"><span>After</span></div>
+      </div>
+      <figcaption><b>Hood</b> The light board’s stripes twist over the dent, then follow the hood again.</figcaption>
+    </figure>
+    <figure>
+      <div class="duo">
+        <div><img src="photos/quarter-before.jpg" alt="Blue car with a deep dent beside the fuel door" width="768" height="800" loading="lazy"><span>Before</span></div>
+        <div><img src="photos/quarter-after.jpg" alt="The same blue panel, smooth, outdoors" width="768" height="800" loading="lazy"><span>After</span></div>
+      </div>
+      <figcaption><b>Rear quarter panel</b> A deep dent beside the fuel door.</figcaption>
+    </figure>
+    <figure>
+      <div class="duo">
+        <div><img src="photos/panel-before.jpg" alt="Black panel with a sharp dent near its edge" width="768" height="1024" loading="lazy"><span>Before</span></div>
+        <div><img src="photos/panel-after.jpg" alt="The same black panel with the dent gone" width="768" height="1024" loading="lazy"><span>After</span></div>
+      </div>
+      <figcaption><b>Black body panel</b> Worked on a stand, off the car.</figcaption>
+    </figure>
+    <figure>
+      <div class="duo">
+        <div><img src="photos/fender-before.jpg" alt="White fender dented above the wheel" width="768" height="1024" loading="lazy"><span>Before</span></div>
+        <div><img src="photos/fender-after.jpg" alt="The same white fender with its curve restored" width="768" height="1024" loading="lazy"><span>After</span></div>
+      </div>
+      <figcaption><b>Front fender</b> Pushed in above the wheel.</figcaption>
+    </figure>
+    <figure>
+      <div class="duo">
+        <div><img src="photos/door-before.jpg" alt="White door with a shallow dent along its lower half" width="960" height="1200" loading="lazy"><span>Before</span></div>
+        <div><img src="photos/door-after.jpg" alt="The same white door, flat again" width="960" height="1200" loading="lazy"><span>After</span></div>
+      </div>
+      <figcaption><b>Door</b> A long, shallow dent low on the panel.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="lines" aria-labelledby="h-lines">
+  <div class="wrap split">
+    <h2 id="h-lines">The reflection shows what your eye misses</h2>
+    <p>We set a striped light beside the panel and watch its reflection. Where the metal is low, the lines bend. The repair is finished when they run true again.</p>
+  </div>
+  <div class="panel">
+    <canvas id="hero-panel" aria-hidden="true"></canvas>
+    <div class="work">
+      <button id="push" class="glass" type="button">Push the dent out</button>
+      <p id="push-note" aria-live="polite">Or press and hold on the dent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap types" aria-labelledby="h-types">
+  <h2 id="h-types">Damage we repair</h2>
+  <div class="mosaic">
+    <figure class="hail"><canvas data-view="hail"></canvas><figcaption><h3>Hail</h3><p>Many shallow dents, usually across the hood, roof and trunk. Each one is found under the light and raised separately.</p></figcaption></figure>
+    <figure class="ding"><canvas data-view="ding"></canvas><figcaption><h3>Door dings</h3><p>Small, sharp marks from parking lots and shopping carts.</p></figcaption></figure>
+    <figure class="palm"><canvas data-view="palm"></canvas><figcaption><h3>Soft dents</h3><p>Wide, smooth dents from a ball, a lean or a slow bump.</p></figcaption></figure>
+    <figure class="crease"><canvas data-view="crease"></canvas><figcaption><h3>Creases</h3><p>Long, narrow dents. The metal is worked along the line in small steps. How sharp the fold is decides whether it will come out fully.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="method" id="method" aria-labelledby="h-method">
+  <div class="wrap">
+    <h2 id="h-method">What happens behind the panel</h2>
+    <div class="bench">
+      <div class="steps" id="steps">
+        <button type="button" aria-pressed="true"><b>Read the dent</b><span>A striped light shows its depth, its edge and any high spots around it.</span></button>
+        <button type="button" aria-pressed="false"><b>Reach the back</b><span>A steel rod goes in through a window gap or an existing opening. Some trim may come off first.</span></button>
+        <button type="button" aria-pressed="false"><b>Raise the metal</b><span>Small pushes, starting at the edge, bring the low area up without stretching it.</span></button>
+        <button type="button" aria-pressed="false"><b>Check the surface</b><span>High spots are tapped down until the reflected lines run true. Trim goes back on.</span></button>
+      </div>
+      <figure>
+        <svg id="section" viewBox="0 0 800 560" role="img" aria-labelledby="sec-t"><title id="sec-t">Side view through a car panel: paint layers on top of sheet metal, with a repair rod working from behind</title></svg>
+        <figcaption>Side view through the panel. Thickness is exaggerated.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="check" id="check" aria-labelledby="h-check">
+  <div class="wrap">
+    <h2 id="h-check">Can your dent be repaired this way?</h2>
+    <form id="checker">
+      <div class="preview"><canvas data-view="check" aria-hidden="true"></canvas></div>
+      <div class="asks">
+        <fieldset><legend>How wide is it?</legend><div class="opts">
+          <label><input type="radio" name="size" id="s1" value="coin" checked><span>Like a coin</span></label>
+          <label><input type="radio" name="size" id="s2" value="palm"><span>Like a palm</span></label>
+          <label><input type="radio" name="size" id="s3" value="large"><span>Larger</span></label></div></fieldset>
+        <fieldset><legend>How is the paint?</legend><div class="opts">
+          <label><input type="radio" name="paint" id="p1" value="whole" checked><span>Unbroken</span></label>
+          <label><input type="radio" name="paint" id="p2" value="chip"><span>Small chip</span></label>
+          <label><input type="radio" name="paint" id="p3" value="crack"><span>Cracked</span></label></div></fieldset>
+        <fieldset><legend>Where is it?</legend><div class="opts">
+          <label><input type="radio" name="place" id="l1" value="open" checked><span>Open panel</span></label>
+          <label><input type="radio" name="place" id="l2" value="line"><span>On a body line</span></label>
+          <label><input type="radio" name="place" id="l3" value="edge"><span>Near an edge</span></label></div></fieldset>
+        <fieldset class="paints"><legend>What color is your car?</legend><div id="paints"></div></fieldset>
+        <div class="answer" aria-live="polite"><h3 id="ans-h"></h3><p id="ans-p"></p></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="wrap compare" aria-labelledby="h-compare">
+  <h2 id="h-compare">Paintless repair or a body shop?</h2>
+  <table>
+    <thead><tr><td></td><th scope="col">Paintless repair</th><th scope="col">Fill and respray</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Original paint</th><td>Stays on the car</td><td>Sanded and painted over</td></tr>
+      <tr><th scope="row">Body filler</th><td>None</td><td>Used where the metal is still uneven</td></tr>
+      <tr><th scope="row">Color match</th><td>Nothing to match</td><td>New paint is blended into the old</td></tr>
+      <tr><th scope="row">Cracked paint</th><td>Cannot fix it</td><td>The right choice</td></tr>
+      <tr><th scope="row">Torn or badly stretched metal</th><td>Cannot fix it</td><td>The right choice</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="price" id="price" aria-labelledby="h-price">
+  <div class="wrap">
+    <h2 id="h-price">Four things set the price</h2>
+    <dl>
+      <div><dt>Size and depth</dt><dd>A deep dent takes more pushes than a wide, shallow one.</dd></div>
+      <div><dt>Position</dt><dd>Body lines and panel edges are stiffer, so the work is slower.</dd></div>
+      <div><dt>Access</dt><dd>Some panels need trim, lights or lining removed to reach the back.</dd></div>
+      <div><dt>Metal</dt><dd>Aluminum moves differently from steel and needs more care.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap faq" aria-labelledby="h-faq">
+  <h2 id="h-faq">Questions before you book</h2>
+  <div>
+    <details open><summary>Will I be able to see where the dent was?</summary><p>On a suitable dent, the aim is a surface you cannot pick out by eye. If we expect a trace to remain, for example on a sharp crease, we tell you before starting.</p></details>
+    <details><summary>Can I use my insurance?</summary><p>Yes. We work with all insurance companies and can help you with the claim.</p></details>
+    <details><summary>Can you repair aluminum panels?</summary><p>Often, yes. Aluminum is less forgiving than steel, so we need to see the dent before we say.</p></details>
+    <details><summary>What if the car has been repainted?</summary><p>Tell us first. Repainted panels can have filler underneath, and newer layers may crack when the metal moves.</p></details>
+    <details><summary>Should I try a suction kit at home?</summary><p>A suction kit can leave a raised ring around the dent, which makes the later repair harder. Send a photo before you try one.</p></details>
+  </div>
+</section>
+
+<section class="quote" id="quote" aria-labelledby="h-quote">
+  <div class="wrap bench">
+    <div>
+      <h2 id="h-quote">Get a quote from photos</h2>
+      <p>Estimates are free. Take three photos in daylight:</p>
+      <ul>
+        <li>One from low down, so a straight line reflects across the dent.</li>
+        <li>One straight on, with a coin held beside it for scale.</li>
+        <li>One from a few steps back, showing the whole panel.</li>
+      </ul>
+      <div class="shot"><canvas data-view="shot" aria-hidden="true"></canvas></div>
+    </div>
+    <form id="request">
+      <label for="name">Your name</label><input id="name" autocomplete="name" required>
+      <label for="reach">Phone or email</label><input id="reach" required>
+      <label for="car">Car make, model and year</label><input id="car" required>
+      <label for="where">Damaged panel</label>
+      <select id="where"><option>Door</option><option>Fender</option><option>Hood</option><option>Roof</option><option>Trunk or tailgate</option><option>Quarter panel</option><option>Several panels</option></select>
+      <label for="more">What happened? <small>Optional</small></label><textarea id="more" rows="3"></textarea>
+      <button class="btn" type="submit">Prepare my request</button>
+      <div id="ready" hidden tabindex="-1"><h3>Your request is ready</h3><p id="ready-note"></p><pre id="msg"></pre><button class="btn" id="copy" type="button">Copy the request</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a class="brand" href="#top"><img src="logo.svg" alt="A&amp;A Dent Team" width="1296" height="534"></a><p>Paintless dent removal. The before-and-after photos show our own repairs. The video and the shiny red panels are illustrations.</p></div></footer>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

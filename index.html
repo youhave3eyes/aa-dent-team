@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <title>A&amp;A Dent Team</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="claude:search" content="Website for A&amp;A Dent Team, a paintless dent removal business, with before-and-after photos of real repairs. Opens with a video of a red pickup truck dented in a storm and then repaired, fading into a white page. Visitors push a dent out of a rendered car panel, see how the repair works, check whether their dent suits it, and prepare a quote request. Glossy car paint with reflected light lines, in five paint colors. Also called PDR, hail repair or door ding repair landing page.">
+<meta name="claude:search" content="Website for A&amp;A Dent Team, a paintless dent removal business, with before-and-after photos of real repairs. Opens with a video of a red pickup truck dented in a storm and then repaired, fading into a dark storm page with lightning and bold red and chrome graphics. Visitors push a dent out of a rendered car panel, see how the repair works, check whether their dent suits it, and prepare a quote request. Glossy car paint with reflected light lines, in five paint colors. Also called PDR, hail repair or door ding repair landing page.">
+<meta name="theme-color" content="#07090d">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Paintless dent removal for doors, fenders, hoods and roofs. The metal is worked back into shape and the original paint stays on.">
 <link rel="stylesheet" href="font.css">
@@ -13,7 +14,9 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="i-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f01410"/><stop offset=".5" stop-color="#f4504f"/><stop offset=".505" stop-color="#3a0202"/><stop offset="1" stop-color="#f01410"/></linearGradient><linearGradient id="i-chr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".48" stop-color="#b4bcc4"/><stop offset=".5" stop-color="#69717a"/><stop offset="1" stop-color="#eef1f4"/></linearGradient></defs></svg>
 <header class="hero" id="top">
+  <canvas class="storm" id="storm" aria-hidden="true"></canvas>
   <nav aria-label="Main">
     <a class="brand" href="#top"><img src="logo.svg" alt="A&amp;A Dent Team" width="1296" height="534"></a>
     <div class="links"><a href="#work">Our work</a><a href="#method">Method</a><a href="#check">Check a dent</a><a href="#price">Pricing</a><a href="#quote">Get a quote</a></div>
@@ -94,10 +97,10 @@
 <section class="wrap types" aria-labelledby="h-types">
   <h2 id="h-types">Damage we repair</h2>
   <div class="mosaic">
-    <figure class="hail"><canvas data-view="hail"></canvas><figcaption><h3>Hail</h3><p>Many shallow dents, usually across the hood, roof and trunk. Each one is found under the light and raised separately.</p></figcaption></figure>
-    <figure class="ding"><canvas data-view="ding"></canvas><figcaption><h3>Door dings</h3><p>Small, sharp marks from parking lots and shopping carts.</p></figcaption></figure>
-    <figure class="palm"><canvas data-view="palm"></canvas><figcaption><h3>Soft dents</h3><p>Wide, smooth dents from a ball, a lean or a slow bump.</p></figcaption></figure>
-    <figure class="crease"><canvas data-view="crease"></canvas><figcaption><h3>Creases</h3><p>Long, narrow dents. The metal is worked along the line in small steps. How sharp the fold is decides whether it will come out fully.</p></figcaption></figure>
+    <figure class="hail"><img src="graphics/hail.svg" alt="Hailstones striking a glossy red hood under a lightning bolt" width="800" height="700" loading="lazy"><figcaption><h3>Hail</h3><p>Many shallow dents, usually across the hood, roof and trunk. Each one is found under the light and raised separately.</p></figcaption></figure>
+    <figure class="ding"><img src="graphics/ding.svg" alt="A door edge hitting a red car door below the handle" width="800" height="500" loading="lazy"><figcaption><h3>Door dings</h3><p>Small, sharp marks from parking lots and shopping carts.</p></figcaption></figure>
+    <figure class="palm"><img src="graphics/soft.svg" alt="A ball bouncing off a wide, smooth dent in a red panel" width="800" height="500" loading="lazy"><figcaption><h3>Soft dents</h3><p>Wide, smooth dents from a ball, a lean or a slow bump.</p></figcaption></figure>
+    <figure class="crease"><img src="graphics/crease.svg" alt="A long, sharp crease running across a red panel" width="1200" height="500" loading="lazy"><figcaption><h3>Creases</h3><p>Long, narrow dents. The metal is worked along the line in small steps. How sharp the fold is decides whether it will come out fully.</p></figcaption></figure>
   </div>
 </section>
 
@@ -162,10 +165,10 @@
   <div class="wrap">
     <h2 id="h-price">Four things set the price</h2>
     <dl>
-      <div><dt>Size and depth</dt><dd>A deep dent takes more pushes than a wide, shallow one.</dd></div>
-      <div><dt>Position</dt><dd>Body lines and panel edges are stiffer, so the work is slower.</dd></div>
-      <div><dt>Access</dt><dd>Some panels need trim, lights or lining removed to reach the back.</dd></div>
-      <div><dt>Metal</dt><dd>Aluminum moves differently from steel and needs more care.</dd></div>
+      <div><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M4 46H34Q60 92 86 46H116V66H98Q60 104 22 66H4Z" fill="url(#i-red)" stroke="#000" stroke-width="3"/><path d="M28 8H92V20H84V36L78 44L72 36V20H48V36L42 44L36 36V20H28Z" fill="url(#i-chr)" stroke="#000" stroke-width="3"/></svg><dt>Size and depth</dt><dd>A deep dent takes more pushes than a wide, shallow one.</dd></div>
+      <div><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M4 62V44L24 36L42 14H84L100 36L116 42V62H104A13 13 0 0 0 78 62H44A13 13 0 0 0 18 62Z" fill="url(#i-red)" stroke="#000" stroke-width="3"/><path d="M46 20H60V35H33ZM66 20H81L92 35H66Z" fill="#000"/><circle cx="31" cy="64" r="11" fill="url(#i-chr)" stroke="#000" stroke-width="3"/><circle cx="91" cy="64" r="11" fill="url(#i-chr)" stroke="#000" stroke-width="3"/><path d="M66 42L70 50L79 52L70 55L66 64L62 55L53 52L62 50Z" fill="#fff" stroke="#000" stroke-width="2"/></svg><dt>Position</dt><dd>Body lines and panel edges are stiffer, so the work is slower.</dd></div>
+      <div><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M4 8H116V26H82L72 36H50L40 26H4Z" fill="url(#i-red)" stroke="#000" stroke-width="3"/><path d="M56 40H68V56L76 64H116V78H70L56 64Z" fill="url(#i-chr)" stroke="#000" stroke-width="3"/></svg><dt>Access</dt><dd>Some panels need trim, lights or lining removed to reach the back.</dd></div>
+      <div><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M30 10H116L96 34H10Z" fill="url(#i-chr)" stroke="#000" stroke-width="3"/><path d="M22 30H108L90 54H4Z" fill="url(#i-red)" stroke="#000" stroke-width="3"/><path d="M36 52H118L102 76H18Z" fill="url(#i-chr)" stroke="#000" stroke-width="3"/></svg><dt>Metal</dt><dd>Aluminum moves differently from steel and needs more care.</dd></div>
     </dl>
   </div>
 </section>
@@ -182,6 +185,7 @@
 </section>
 
 <section class="quote" id="quote" aria-labelledby="h-quote">
+  <canvas class="storm" id="storm2" aria-hidden="true"></canvas>
   <div class="wrap bench">
     <div>
       <h2 id="h-quote">Get a quote from photos</h2>
@@ -207,7 +211,7 @@
 </section>
 </main>
 
-<footer><div class="wrap"><a class="brand" href="#top"><img src="logo.svg" alt="A&amp;A Dent Team" width="1296" height="534"></a><p>Paintless dent removal. The before-and-after photos show our own repairs. The video and the shiny red panels are illustrations.</p></div></footer>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="logo.svg" alt="A&amp;A Dent Team" width="1296" height="534"></a><p>Paintless dent removal. The before-and-after photos show our own repairs. The video, graphics and striped panels are illustrations.</p></div></footer>
 <script src="app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

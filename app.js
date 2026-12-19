@@ -1,13 +1,7 @@
 // Add your details here. The form then offers them as the place to send the request.
 const CONTACT = { email: '', phone: '' };
 
-const PAINTS = {
-  Red:    { paint: '#bd1210', deep: '#0c0a0a', on: '#ffffff' },
-  Blue:   { paint: '#123f94', deep: '#081d47', on: '#ffffff' },
-  Green:  { paint: '#0c4a39', deep: '#05241c', on: '#ffffff' },
-  Silver: { paint: '#a9aeb3', deep: '#2b2f33', on: '#17120f' },
-  Black:  { paint: '#1b1c1f', deep: '#0b0b0d', on: '#ffffff' }
-};
+const PAINTS = { Red: '#cf100c', Blue: '#0f3f9e', Green: '#0b5a42', Silver: '#a9aeb3', Black: '#17191d' };
 const $ = s => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -39,16 +33,18 @@ void main(){
   float v = p.y + g.y + .07*p.x + .035*p.x*p.x, u = p.x + g.x;
   float lit = max(dot(n, normalize(vec3(-.4,.6,.8))),0.);
   vec3 c = paint*(.28+.95*lit*lit);
-  c *= mix(paint.g > .5 ? .88 : .42, 1.12,smoothstep(-1.5,.7,v));
+  // the logo's gloss: bright above a hard horizon, near-black just under it
+  float hz = v + .02, ha = max(fwidth(hz), .002), up = smoothstep(-ha, ha, hz);
+  c *= mix(mix(.10, .95, smoothstep(.0, -1.1, hz)), mix(1.5, .75, smoothstep(.0, 1.0, hz)), up);
   c += (paint*.5+.04)*.5*smoothstep(.55,1.9,v);
   c *= 1.-min(low*1.1,.22);
-  float f = hash(floor(gl_FragCoord.xy*.7)); c += paint*(f-.5)*.07;
+  float f = hash(floor(gl_FragCoord.xy*.7)); c += paint*(f-.5)*.04;
   float sp=.135, t=v/sp, k=abs(fract(t)-.5)*sp, a=max(fwidth(t)*sp*.8,.0015);
   float board = smoothstep(-reach,-reach+.015,v)*smoothstep(reach,reach-.015,v)*mix(.35,1.,smoothstep(-2.3,-.6,u));
   float w=.0185, tube=1.-smoothstep(w-a,w+a,k);
   if(a>.06) tube=.27;
-  c += (paint*.8+.07)*exp(-k*k/.0014)*.42*board;
-  c = mix(c, vec3(1.,.988,.965), tube*board*.94);
+  c += (paint*.8+.07)*exp(-k*k/.0012)*.30*board;
+  c = mix(c, vec3(.97,.985,1.), tube*board*.94);
   c *= mix(.07,1.,gap);
   c = mix(c, c*.06, smoothstep(.0135,.0085,sd));
   o = vec4(c + (hash(gl_FragCoord.xy)-.5)/200., 1.);
@@ -79,7 +75,7 @@ function dent(x, y, r, depth) {
 }
 function drawPanel(cv, v) {
   const b = cv.getBoundingClientRect(); if (!b.width || !U) return;
-  const q = Math.min(devicePixelRatio || 1, 2) * (b.width > 1000 ? .85 : 1);
+  const q = Math.min(devicePixelRatio || 1, 2) * 1;
   const w = Math.round(b.width * q), h = Math.round(b.height * q);
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   if (glc.width !== w || glc.height !== h) { glc.width = w; glc.height = h; }
@@ -113,19 +109,60 @@ function drawCrack(x, v, w, h, z, c) {
 }
 
 /* ---------- Views further down the page ---------- */
-const hail = []; { let s = 11; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
-  for (let i = 0; i < 34; i++) hail.push([-1 + (i % 6) * .4 + (r() - .5) * .28, -.62 + Math.floor(i / 6) * .24 + (r() - .5) * .15, .05 + r() * .045, .005 + r() * .006]); }
-const crease = []; for (let i = 0; i < 24; i++) { const t = i / 23; crease.push([-.75 + t * 1.5, -.10 + t * .16, .085, .022 * Math.sin(Math.PI * (t * .9 + .05))]); }
 const VIEWS = {
-  hail: { dents: hail, zoom: .66, reach: 3 },
-  ding: { dents: dent(.1, .04, .13, .038), zoom: .5, seam: -.5 },
-  palm: { dents: dent(-.05, 0, .42, .13), zoom: .72, bodyY: -.5 },
-  crease: { dents: crease, zoom: .52 },
   check: {},
   shot: { dents: [], zoom: .55, reach: 3, handle: [.3, .05], seam: .72, bodyY: -.3 }
 };
 const views = [...document.querySelectorAll('[data-view]')];
 const drawViews = () => views.forEach(c => drawPanel(c, VIEWS[c.dataset.view]));
+
+/* ---------- Lightning: crisp forked bolts and rain ---------- */
+function fork(x0, y0, x1, y1, jag) {
+  let p = [[x0, y0], [x1, y1]];
+  for (let k = 0; k < 6; k++, jag *= .54) { const q = [p[0]];
+    for (let i = 1; i < p.length; i++) { const [a, b] = [p[i - 1], p[i]], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, o = (Math.random() - .5) * 2 * jag;
+      q.push([(a[0] + b[0]) / 2 - dy / l * o, (a[1] + b[1]) / 2 + dx / l * o], b); } p = q; }
+  return p;
+}
+function trace(x, p, w, alpha) {
+  x.lineJoin = 'miter'; x.lineCap = 'round';
+  for (const [c, m] of [[`rgba(120,170,255,${.16 * alpha})`, 9], [`rgba(170,205,255,${.4 * alpha})`, 3.4], [`rgba(255,255,255,${alpha})`, 1]]) {
+    x.strokeStyle = c; x.lineWidth = w * m; x.beginPath(); p.forEach((q, i) => x[i ? 'lineTo' : 'moveTo'](q[0], q[1])); x.stroke(); }
+}
+function makeBolt(x, w, h) {
+  const main = fork(x, -20, x + (Math.random() - .5) * w * .10, h * (.62 + Math.random() * .2), h * .085), out = [[main, 3]];
+  for (const at of [14, 26, 38]) { const s = main[at], d = Math.random() < .5 ? -1 : 1; out.push([fork(s[0], s[1], s[0] + d * h * (.07 + Math.random() * .07), s[1] + h * (.12 + Math.random() * .1), h * .03), 1.3]); }
+  return out;
+}
+function storm(cv, spots) {
+  const x = cv.getContext('2d'); let w, h, bolts = [], born = -9e9, id = 0, seen = false;
+  const rain = Array.from({ length: 110 }, () => [Math.random(), Math.random(), .5 + Math.random()]);
+  const size = () => { const b = cv.parentElement.getBoundingClientRect(), q = Math.min(devicePixelRatio || 1, 2); w = b.width; h = b.height; cv.width = w * q; cv.height = h * q; cv.style.width = w + 'px'; cv.style.height = h + 'px'; x.setTransform(q, 0, 0, q, 0, 0); draw(performance.now()); };
+  function draw(now) {
+    x.clearRect(0, 0, w, h);
+    const age = (now - born) / 1000, glow = still.matches ? .5 : Math.max(0, 1 - age / 1.5);
+    if (bolts.length && glow > 0) {
+      const g = x.createRadialGradient(bolts[0][0][0][0], h * .12, 0, bolts[0][0][0][0], h * .12, h * .8); // sky lit from the strike
+      g.addColorStop(0, `rgba(120,150,190,${.38 * glow})`); g.addColorStop(1, 'rgba(120,150,190,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+      for (const [p, t] of bolts) trace(x, p, t, glow ** .6);
+    }
+    x.lineCap = 'butt'; x.lineWidth = 1.2;
+    for (const r of rain) { const t = still.matches ? 0 : now / 1000 * r[2] * 1.1, y = ((r[1] + t) % 1) * (h + 80) - 40, X = ((r[0] * 1.15 - (y / h) * .08 + 1) % 1.1) * w;
+      x.strokeStyle = `rgba(190,210,230,${.10 + .13 * (r[2] - .5)})`; x.beginPath(); x.moveTo(X, y); x.lineTo(X - 7 * r[2], y + 40 * r[2]); x.stroke(); }
+  }
+  const loop = n => { draw(n); id = seen && !still.matches && !stopped ? requestAnimationFrame(loop) : 0; };
+  const go = () => { if (!id) id = requestAnimationFrame(loop); };
+  const strike = () => { bolts = spots.flatMap(s => makeBolt(w * s, w, h)); born = performance.now(); if (still.matches) draw(born); };
+  new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen) { if (!was && cv.id === 'storm2') strike(); go(); } }, { threshold: .08 }).observe(cv.parentElement);
+  addEventListener('resize', size); requestAnimationFrame(() => { size(); if (still.matches) strike(); });
+  return { strike, go };
+}
+let arcT = 0, arcSet = [];
+function arcs(now) { // sparks jump from the point being pushed
+  const x = hero.getContext('2d'), k = hero.height / 2, X = hero.width / 2 + (H.push[0] - H.at[0]) * k, Y = k - (H.push[1] - H.at[1]) * k;
+  if (now - arcT > 110 || !arcSet.length) { arcT = now; arcSet = Array.from({ length: 5 }, (_, i) => { const a = i * 1.257 + Math.random() * .9, l = k * (.16 + Math.random() * .16); return fork(0, 0, Math.cos(a) * l, Math.sin(a) * l, l * .2); }); }
+  x.save(); x.translate(X, Y); arcSet.forEach(p => trace(x, p, k / 190, .95)); x.restore();
+}
 
 /* ---------- Opening video: play, hold on the repaired truck, fade, repeat ---------- */
 const film = $('#film'), clip = $('#clip'), pauseBtn = $('#pause');
@@ -139,6 +176,10 @@ pauseBtn.addEventListener('click', () => {
   stopped = !stopped; clearTimeout(hold); film.classList.remove('away'); label();
   if (stopped) clip.pause(); else { if (clip.ended) clip.currentTime = 0; play(); }
 });
+const sky = storm($('#storm'), [.055, .945]), sky2 = storm($('#storm2'), [.90]);
+let struck = false; // one strike per loop, in time with the lightning in the clip
+clip.addEventListener('timeupdate', () => { const t = clip.currentTime; if (t < .3) struck = false; else if (!struck && t < 1.4) { struck = true; sky.strike(); } });
+pauseBtn.addEventListener('click', () => { sky.go(); sky2.go(); });
 if (stopped) { clip.autoplay = false; clip.pause(); clip.load(); } // reduced motion: the poster shows the repaired truck
 label();
 
@@ -178,7 +219,7 @@ function frame(now) {
       d[3] = Math.max(0, d[3] - from[i] * dt / 650 * Math.exp(-r2 / .035)); }
     busy = true;
   } else if (H.push[3] > .0003) { H.push[3] *= .75; busy = true; } else { H.push[3] = 0; }
-  drawPanel(hero, H);
+  drawPanel(hero, H); if (H.push[3] > .002) arcs(now);
   raf = busy ? requestAnimationFrame(frame) : 0;
 }
 const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
@@ -207,11 +248,11 @@ function drawSection() {
   const tip = at(430) + 62, y = tip + (1 - S.rod) * 330, lampX = [250, 330, 410, 490, 570];
   sec.querySelector('g')?.remove();
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.innerHTML = `<defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4d7d9"/><stop offset=".5" stop-color="#8f9498"/><stop offset="1" stop-color="#5f6468"/></linearGradient>
+  g.innerHTML = `<defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".48" stop-color="#b4bcc4"/><stop offset=".5" stop-color="#59616a"/><stop offset="1" stop-color="#dfe4e8"/></linearGradient>
   <linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceeef"/><stop offset=".4" stop-color="#8b9094"/><stop offset="1" stop-color="#383b3e"/></linearGradient></defs>
-  <g opacity="${S.lamp}"><rect x="215" y="40" width="390" height="34" rx="6" fill="#17120f"/>${lampX.map(x => `<rect x="${x - 22}" y="62" width="44" height="12" rx="3" fill="#fff" stroke="#17120f" stroke-width="2"/><path d="M${x} 82L${x} ${at(x) - 10}" stroke="#17120f" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="3 7"/>`).join('')}<text x="${slim ? 215 : 622}" y="${slim ? 28 : 64}">Striped light</text></g>
-  <path d="${band(26, 62)}" fill="url(#st)"/><path d="${band(17, 27)}" fill="#c9c5c1"/><path d="${band(5, 18)}" fill="var(--paint)"/><path d="${band(-4, 6)}" fill="#dfeaf0" stroke="#9fb0ba" stroke-width="1"/>
-  <g opacity="${Math.min(1, S.rod * 3)}"><path d="M430 ${y + 12}C430 ${y + 80} 470 ${y + 104} 540 ${y + 112}L830 ${y + 146}" fill="none" stroke="#2c2f31" stroke-width="27" stroke-linecap="round"/><path d="M430 ${y + 12}C430 ${y + 80} 470 ${y + 104} 540 ${y + 112}L830 ${y + 146}" fill="none" stroke="#8b9094" stroke-width="20" stroke-linecap="round"/><path d="M426 ${y + 14}C427 ${y + 74} 470 ${y + 98} 540 ${y + 106}L830 ${y + 140}" fill="none" stroke="#f2f3f4" stroke-width="4" stroke-linecap="round"/><text x="${slim ? 560 : 600}" y="${y + 176}">Repair rod</text></g>
+  <g opacity="${S.lamp}"><rect x="215" y="40" width="390" height="34" rx="6" fill="#000" stroke="#8b949c" stroke-width="5"/>${lampX.map(x => `<rect x="${x - 22}" y="62" width="44" height="12" fill="#fff"/><path d="M${x - 22} 76L${x + 22} 76L${x + 30} ${at(x) - 6}L${x - 30} ${at(x) - 6}Z" fill="#bcd4ff" opacity=".13"/><path d="M${x} 82L${x} ${at(x) - 10}" stroke="#cfe0ff" stroke-opacity=".8" stroke-width="2" stroke-dasharray="3 7"/>`).join('')}<text x="${slim ? 215 : 622}" y="${slim ? 28 : 64}">Striped light</text></g>
+  <path d="${band(26, 62)}" fill="url(#st)"/><path d="${band(17, 27)}" fill="#3a424b"/><path d="${band(5, 18)}" fill="var(--car)"/><path d="${band(-4, 6)}" fill="#fff"/>
+  <g opacity="${Math.min(1, S.rod * 3)}"><path d="M430 ${y + 12}C430 ${y + 80} 470 ${y + 104} 540 ${y + 112}L830 ${y + 146}" fill="none" stroke="#000" stroke-width="30" stroke-linecap="round"/><path d="M430 ${y + 12}C430 ${y + 80} 470 ${y + 104} 540 ${y + 112}L830 ${y + 146}" fill="none" stroke="#8b9094" stroke-width="20" stroke-linecap="round"/><path d="M426 ${y + 14}C427 ${y + 74} 470 ${y + 98} 540 ${y + 106}L830 ${y + 140}" fill="none" stroke="#f2f3f4" stroke-width="4" stroke-linecap="round"/>${S.rod > .9 ? [-58, -34, -10, 14, 38].map((d, i) => `<path d="M430 ${y - 2}l${d * .5} ${-18 - i % 2 * 8}l${d * .2 + 6} 5l${d * .6} -20" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="miter"/>`).join('') : ''}<text x="${slim ? 560 : 600}" y="${y + 180}">Repair rod</text></g>
   ${slim ? '<text x="165" y="392">Clear coat, color,</text><text x="165" y="424">primer, metal</text>' : '<text x="24" y="196">Clear coat and color</text><text x="24" y="304">Primer, then sheet metal</text>'}`;
   sec.append(g);
 }
@@ -244,13 +285,10 @@ checker.addEventListener('change', check);
 checker.addEventListener('submit', e => e.preventDefault());
 
 /* ---------- Paint color ---------- */
-$('#paints').innerHTML = Object.entries(PAINTS).map(([n, p], i) => `<label><input type="radio" name="car-color" id="c${i}" value="${n}"${i ? '' : ' checked'}><span><i style="--c:${p.paint}"></i>${n}</span></label>`).join('');
+$('#paints').innerHTML = Object.entries(PAINTS).map(([n, p], i) => `<label><input type="radio" name="car-color" id="c${i}" value="${n}"${i ? '' : ' checked'}><span><i style="--c:${p}"></i>${n}</span></label>`).join('');
 function setPaint(n) {
-  const p = PAINTS[n], st = document.documentElement.style;
-  for (const k in p) st.setProperty('--' + k, p[k]);
-  const dark = p.on !== '#ffffff';
-  st.setProperty('--btn', dark ? '#17120f' : '#fff'); st.setProperty('--btn-ink', dark ? '#fff' : '#17120f');
-  paintRGB = [1, 3, 5].map(i => parseInt(p.paint.slice(i, i + 2), 16) / 255);
+  const p = PAINTS[n]; document.documentElement.style.setProperty('--car', p);
+  paintRGB = [1, 3, 5].map(i => parseInt(p.slice(i, i + 2), 16) / 255);
 }
 $('#paints').addEventListener('change', e => { setPaint(e.target.value); drawPanel(hero, H); drawViews(); drawSection(); });
 
